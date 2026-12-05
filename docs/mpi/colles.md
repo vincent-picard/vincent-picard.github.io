@@ -11,6 +11,7 @@
 - **Langages réguliers et automates (tout), arbres couvrants de poids minimal** [[:bookmark: Programme semaine 11]](colle9.pdf)
 - **Langages réguliers et automates (tout), algorithme ID3** [[:bookmark: Programme semaine 12]](colle10.pdf)
 - **Langages réguliers et automates (tout), apprentissage supervisé et non supervisé** [[:bookmark: Programme semaine 13]](colle11.pdf)
+- **Théorème de Kleene, Apprentissage supervisé et non supervisé, logique (début)** [[:bookmark: Programme semaine 14]](colle12.pdf)
 <!--
 - Semaine 7 : pas de changements, voir programme précédent
 - **Langages réguliers et automates, arbres couvrants de poids minimal, théorème de Kleene (début)** [[:bookmark: Programme semaine 9]](colle9.pdf)
