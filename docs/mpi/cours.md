@@ -19,17 +19,17 @@
 4. [:material-sigma: Automates finis](/langages/automates)
 5. :fontawesome-solid-circle-nodes: Arbres couvrants de poids minimal
 6. [:material-sigma: Théorème de Kleene](/langages/kleene)
-7. [:material-robot-outline: Apprentissage supervisé](/pdf/ia.pdf)
+7. [:material-robot-outline: Apprentissage supervisé et non supervisé](/pdf/ia.pdf)
     - [Algorithme ID3 : le choixpeau magique](/pdf/id3.pdf)
     - [Arbres k-dimensionnels : illustrations](/pdf/kdtree.pdf)
-<!--
+    - [Apprentissage non supervisé](/ia/appr_nonsupervise)
 8. [:material-gate-xor: Logique propositionnelle, logique des prédicats, déduction naturelle](/pdf/logique.pdf)
+<!--
 9. [:fontawesome-solid-circle-nodes: Décidabilité et complexité](/algo/decicomp)
 10. [:material-sigma: Grammaires algébriques](/langages/grammaires)
 11. [:fontawesome-solid-circle-nodes: Composantes fortement connexes](/algo/cfc)
 12. [:fontawesome-solid-code-fork: Programmation concurrente](/algo/concur)
 13. [:material-robot-outline: Jeux d'accessibilité](/pdf/ia.pdf)
-14. [:material-robot-outline: Apprentissage non supervisé](/ia/appr_nonsupervise)
 15. [:fontawesome-solid-circle-nodes: Algorithmes probabilistes](/algo/proba)
 16. [:fontawesome-solid-circle-nodes: Couplages dans les graphes](/graphes/couplages)
     - [Chemin augmentants, graphe résiduel : exemple](/pdf/couplage_exemple.pdf)
