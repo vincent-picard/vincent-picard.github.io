@@ -15,6 +15,7 @@
 - :simple-ocaml: **Algorithme ID3 : classfication d'animaux** [[:bookmark: sujet]](id3_zoo.pdf) [[:file_folder: ressources]](id3_zoo.zip) 
 - :simple-c: **Arbres k-dimensionnels : prédiction de la qualité d'un vin** [[:bookmark: sujet]](kdtree.pdf) [[:file_folder: ressources]](kdtree_eleve.zip) 
 - :simple-c: **Détection automatique de langue** [[:bookmark: sujet]](langue.pdf) [[:file_folder: ressources]](langue_eleve.zip) 
+- :simple-ocaml: **Problème du sac à dos par séparation-évaluation (branch and bound)** [[:bookmark: sujet]](sacados.pdf) [[:white_check_mark: corrigé]](sacados_corrige.ml)
 <!-- [[:white_check_mark: corrigé]](id3_corrige.ml) -->
 <!--
 - :simple-ocaml: **Automates finis non déterministes** [[:bookmark: sujet]](automates_nd.pdf)
@@ -28,7 +29,6 @@
 - :simple-ocaml: **Analyse syntaxique : expressions arithmétiques** [[:bookmark: sujet]](gram.pdf) [[:file_folder: ressources]](gram_eleve.zip) 
 - :simple-c: **TP-cours : programmation multi-threads et synchronisation** [[:link: lien]](/algo/concur)
 - :simple-c: **Synchronisation : modèle producteur-consommateur** [[:bookmark: sujet]](buffer.pdf) 
-- :simple-ocaml: **Optimisation du sac à dos par séparation-évaluation (branch and bound)** [[:bookmark: sujet]](sacados.pdf) [[:white_check_mark: corrigé]](sacados_corrige.ml)
 - :simple-c: **Une intelligence artificielle pour jouer au puissance 4** [[:bookmark: sujet]](puissance4.pdf) [[:file_folder: ressources]](puissance4_eleve.c) [[:white_check_mark: corrigé]](puissance4.c)
 
 -->
