@@ -1,105 +1,141 @@
-(* Type représentant une instance du problème du sac a dos *)
 type sacados = {
-    poids : int list;
-    valeur : int list;
-    capacite : int
+  poids : int list;
+  valeur : int list;
+  capacite : int
 };;
 
-let s1 = {
-    poids = [200; 314; 198; 500; 300];
-    valeur = [40; 50; 100; 95; 30];
-    capacite = 1000
-};;
+let exemple = {
+  poids = [200; 314; 198; 500; 300];
+  valeur = [40; 50; 100; 95; 30];
+  capacite = 1000
+}
 
-(* sommeprod prend deux listes l1 et l2 de meme longeur
-   et retourne la somme des l1[i]l2[i] *)
-let rec sommeprod l1 l2 = match (l1, l2) with
-    | ([], []) -> 0
-    | (t1::q1, t2::q2) -> (t1 * t2) + sommeprod q1 q2
-    | _ -> failwith "sommeprod : longueurs des listes"
+(* somme_prod l1 l2 renvoie la somme des l1[i] * l2[i] *)
+let rec somme_prod l1 l2 = match (l1, l2) with
+  | ([], []) -> 0
+  | (h1::t1, h2::t2) -> (h1 * h2) + somme_prod t1 t2
+  | _ -> failwith "somme_prod : longueurs incorrectes"
 ;;
 
-let verifie s l =
-    let poids_total = sommeprod s.poids l in
-    poids_total <= s.capacite
+(* Q1 *)
+let verifie inst sol =
+  let poids_total = somme_prod inst.poids sol in
+  poids_total <= inst.capacite
 ;;
 
-let cout s l = sommeprod s.valeur l;;
-
-(* enleve k l retourne un couple (x, l2) où x est l'element de l d'indice
-   k et l2 la liste l privée de cet élement *)
-let rec enleve k l = match (k, l) with
-    | (_, []) -> failwith "enleve : indice faux"
-    | (0, t::q) -> (t, q)
-    | (k, t::q) -> let (x, l2) = enleve (k-1) q in
-                    (x, t::l2)
+(* Q2 *)
+let cout inst sol =
+  somme_prod inst.valeur sol
 ;;
 
-let range s k =
-    let (p, poids_reste) = enleve k s.poids in
-    let (_, valeur_reste) = enleve k s.valeur in
-    {
-        poids = poids_reste;
-        valeur = valeur_reste;
-        capacite = s.capacite - p
-    }
+(* Q3 *)
+
+(* elimine k l renvoie un couple (x, l') où
+    x est l'élément d'indice k
+    l' est la liste privée de cet élément 
+*)
+let rec elimine k l = match (k, l) with
+  | (_, []) -> failwith "elimine : erreur d'indice"
+  | (0, h::t) -> (h, t)
+  | (k, h::t) -> let (x, l') = elimine (k - 1) t in
+                 (x, h::l')
 ;;
 
-let rec majorer s =
-    if s.capacite = 0 || List.length s.poids = 0 then 0 else (
-        let rec aux l1 l2 = match (l1, l2) with
-        | ([x], [y])-> (0, x, y)
-        | (t1::q1, t2::q2) ->
-                let (k, u, v) = aux q1 q2 in
-                let r1 = float t1 /. float t2 in
-                let r2 = float u /. float v in
-                if r1 >= r2 then
-                    (0, t1, t2)
-                else
-                    (k+1, u, v)
-	| [], [] -> failwith "majorer : listes vides"
-        | _ -> failwith "majorer"
-        in
-        (* on calcule i l'indice d'objet de meilleur rapport,
-           v sa valeur et p son poids *)
-        let (i, v, p) =  aux s.valeur s.poids in
-        if p <= s.capacite then
-            (* s'il y a de la place pour l'objet de meilleur
-               rapport, on le compte et on le range dans le sac *)
-            v + majorer (range s i)
-        else
-            (* sinon on ajoute la fraction de cet objet dans l'espace
-               restant *)
-            let fraction = float s.capacite /. float p in
-            int_of_float (ceil ((float v) *. fraction))
-    )
+let range inst k =
+  let (px, reste_poids) = elimine k inst.poids in
+  let (_, reste_valeurs) = elimine k inst.valeur in
+  {
+    poids = reste_poids;
+    valeur = reste_valeurs;
+    capacite = inst.capacite - px
+
+  }
 ;;
 
-majorer s1;;
+let jette inst k =
+  let (_, reste_poids) = elimine k inst.poids in
+  let (_, reste_valeurs) = elimine k inst.valeur in
+  {
+    poids = reste_poids;
+    valeur = reste_valeurs;
+    capacite = inst.capacite
+  }
+;;
 
-let rec branchbound s vmax vactuelle =
-    match s with
-    | {valeur = []; poids = []; capacite = _} -> (vactuelle, [])
-    | {valeur = tv::qv; poids = tp::qp; capacite = c} -> (
-        if majorer s + vactuelle <= vmax then
-            (print_string "elagage\n"; (-1, [])) (* si on ne peut pas ameliorer, on elague *)
-        else (
-            let sg = {valeur = qv; poids = qp; capacite = c} in
-            let (vg, lg) = branchbound sg vmax vactuelle in
-            let vmax = max vmax vg in
-            if tp <= c then (* si on peut prendre l'objet *)
-                let sd = {valeur = qv; poids = qp; capacite = c - tp} in
-                let (vd, ld) = branchbound sd vmax (vactuelle + tv) in
-                if vg > vd then
-                    (vg, 0::lg)
-                else
-                    (vd, 1::ld)
+(* best inst renvoie un triplet (k, p, v) où 
+   k est le numéro de l'objet de meilleure rapport valeur/poids
+   p est son poids
+   v est sa valeur
+*)
+let rec best lp lv = match (lp, lv) with
+  | ([p], [v]) -> (0, p, v)
+  | (hp::tp, hv::tv) -> 
+            let (k2, pbest2, vbest2) = best tp tv in
+            if hv * pbest2 >= vbest2 * hp then
+              (0, hp, hv)
             else
-                (vg, 0::lg)
-        ))
-    | _ -> failwith "branchbound : longueurs listes"
+              (1 + k2, pbest2, vbest2)
+  | ([], []) -> failwith "best : listes vides"
+  | _ -> failwith "majoration : pas les bonnes longueurs"
 ;;
 
-let resoudre s = branchbound s (-1) 0;;
-  
-let (best, solution) = resoudre s1;;
+let rec majoration inst =
+  if inst.poids = [] then 0 else 
+  let (k, pbest, vbest) = best inst.poids inst.valeur in
+  if pbest <= inst.capacite then
+    vbest + majoration (range inst k)
+  else
+    (inst.capacite * vbest) / pbest 
+;;
+
+let rec bb (s:sacados) vmax vact =
+  if List.length s.poids = 0 then
+    vact
+  else begin
+    (* test élagage *)
+    if vact + (majoration s) <= vmax then
+      (print_string "CUT\n"; -1)
+    else begin
+      if List.hd s.poids <= s.capacite then begin
+        let g = jette s 0 in
+        let d = range s 0 in
+        let vg = bb g vmax vact in
+        let vd = bb d (max vmax vg) (vact + List.hd s.valeur) in
+        max vg vd
+      end else begin
+        let g = jette s 0 in
+        bb g vmax vact
+      end
+    end
+  end
+;;
+
+bb exemple 0 0;;
+
+let rec bb2 (s:sacados) vmax vact =
+  if List.length s.poids = 0 then
+    (vact, [])
+  else begin
+    (* test élagage *)
+    if vact + (majoration s) <= vmax then
+      (print_string "CUT\n"; (-1, []))
+    else begin
+      if List.hd s.poids <= s.capacite then begin
+        let g = jette s 0 in
+        let d = range s 0 in
+        let (vg, sacg) = bb2 g vmax vact in
+        let (vd, sacd) = bb2 d (max vmax vg) (vact + List.hd s.valeur) in
+        if vg > vd then
+          (vg, 0::sacg)
+        else
+          (vd, 1::sacd)
+      end else begin
+        let g = jette s 0 in
+        let (vg, sacg) = bb2 g vmax vact in
+        (vg, 0::sacg)
+      end
+    end
+  end
+;;
+
+bb2 exemple 0 0;;
